@@ -31,13 +31,17 @@ export async function priceFor(pitch, date, hour) {
   // Use IST weekday instead of the computer's local timezone.
   const day = weekdayOf(date);
 
-  if (
-    day === 'Sat' ||
-    day === 'Sun' ||
-    special.dates.includes(date)
-  ) {
-    price += special.surchargePaise;
-  }
+ const isSpecialDate = special.dates.some(
+  (item) => item.date === date
+);
+
+if (
+  day === 'Sat' ||
+  day === 'Sun' ||
+  isSpecialDate
+) {
+  price += special.surchargePaise;
+}
 
   return price;
 }
